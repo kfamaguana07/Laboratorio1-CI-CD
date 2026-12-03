@@ -6,6 +6,8 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { Persona } from './persona/entities/persona.entity';
 import { PersonaModule } from './persona/persona.module';
+import { Rol } from './rol/entities/rol.entity';
+import { RolModule } from './rol/rol.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,7 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [Persona],
+        entities: [Persona, Rol],
         synchronize: false,
       }),
     }),
@@ -38,6 +40,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'backend',
     }),
     PersonaModule,
+    RolModule,
   ],
   controllers: [AppController],
   providers: [AppService],
