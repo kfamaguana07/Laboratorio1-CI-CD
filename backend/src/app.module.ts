@@ -8,6 +8,8 @@ import { Persona } from './persona/entities/persona.entity';
 import { PersonaModule } from './persona/persona.module';
 import { Rol } from './rol/entities/rol.entity';
 import { RolModule } from './rol/rol.module';
+import { UsuarioRol } from './usuario-rol/entities/usuario-rol.entity';
+import { UsuarioRolModule } from './usuario-rol/usuario-rol.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,7 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         username: configService.get<string>('DB_USERNAME'),
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
-        entities: [Persona, Rol],
+        entities: [Persona, Rol, UsuarioRol],
         synchronize: false,
       }),
     }),
@@ -41,6 +43,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PersonaModule,
     RolModule,
+    UsuarioRolModule,
   ],
   controllers: [AppController],
   providers: [AppService],
