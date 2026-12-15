@@ -138,7 +138,7 @@ export class AuthService {
     if (!usuario || !usuario.estado || !(await compare (dto.password, usuario.password_hash)))
     throw new UnauthorizedException('Primero verifique el correo');
 
-      if (usuario.correo_verificado )
+      if (!usuario.correo_verificado)
         throw new UnauthorizedException('Primero verifique el correo');
 
       const access_token = await this.jwt.signAsync({ sub: usuario.id_usuario, username: usuario.username });
