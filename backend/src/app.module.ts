@@ -31,6 +31,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
         entities: [Persona, Rol, UsuarioRol],
+        autoLoadEntities: true,
         synchronize: false,
       }),
     }),
